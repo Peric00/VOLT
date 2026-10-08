@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#080b1b">
+	<title>VOLT — Founded by AKHI min AKHI Perrenator</title>
+
+	<style>
+		:root {
+			color-scheme: dark;
+			font-family: Inter, system-ui, sans-serif;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+			background: #080b1b;
+			color: white;
+		}
+
+		.background {
+			position: fixed;
+			inset: 0;
+			pointer-events: none;
+			background: radial-gradient(ellipse at 20% 20%, #6424bc55, transparent 45%), radial-gradient(ellipse at 80% 75%, #00d9ff33, transparent 45%), linear-gradient(145deg, #070915, #10152d 55%, #060914);
+			animation: breathe 9s ease-in-out infinite alternate;
+		}
+
+		.grid {
+			position: fixed;
+			inset: 0;
+			pointer-events: none;
+			opacity: .22;
+			background-image: linear-gradient(#5e8dff24 1px, transparent 1px), linear-gradient(90deg, #5e8dff24 1px, transparent 1px);
+			background-size: 55px 55px;
+			mask-image: linear-gradient(to bottom, transparent, black 55%, transparent);
+			transform: perspective(500px) rotateX(35deg) scale(1.4);
+		}
+
+		.orb {
+			position: fixed;
+			width: 340px;
+			height: 340px;
+			border-radius: 50%;
+			filter: blur(85px);
+			opacity: .22;
+			pointer-events: none;
+			animation: float 11s ease-in-out infinite alternate;
+		}
+
+			.orb.one {
+				top: 5%;
+				left: -100px;
+				background: #a855f7;
+			}
+
+			.orb.two {
+				right: -110px;
+				bottom: 0;
+				background: #00d9ff;
+				animation-delay: -5s;
+			}
+
+		.shell {
+			position: relative;
+			z-index: 2;
+			min-height: 100vh;
+			display: grid;
+			place-items: center;
+			padding: 30px 20px;
+		}
+
+		.menu {
+			width: min(100%, 470px);
+			text-align: center;
+		}
+
+		.eyebrow {
+			color: #9daed0;
+			font-size: 11px;
+			font-weight: 800;
+			letter-spacing: 5px;
+			margin-bottom: 10px;
+		}
+
+		.logo {
+			margin: 0;
+			font-size: clamp(85px, 19vw, 145px);
+			font-weight: 1000;
+			font-style: italic;
+			letter-spacing: -12px;
+			line-height: 1.1;
+			padding-right: 14px;
+			background: linear-gradient(120deg, #fff, #7eeeff 35%, #a46cff 70%, #fff);
+			background-clip: text;
+			-webkit-background-clip: text;
+			color: transparent;
+			animation: logoPulse 3s ease-in-out infinite alternate;
+		}
+
+		.subtitle {
+			margin: 5px 0 36px;
+			color: #c0c9e3;
+			letter-spacing: 3px;
+			font-size: 12px;
+			font-weight: 700;
+		}
+
+		.panel {
+			padding: 28px;
+			border-radius: 25px;
+			border: 1px solid #ffffff22;
+			background: #11162cc9;
+			box-shadow: 0 25px 90px #0008, inset 0 1px #ffffff16;
+			backdrop-filter: blur(25px);
+		}
+
+		.panel-title {
+			margin: 0 0 22px;
+			font-size: 19px;
+			font-weight: 800;
+		}
+
+		.field {
+			width: 100%;
+			height: 53px;
+			padding: 0 18px;
+			margin-bottom: 12px;
+			border: 1px solid #53628c66;
+			border-radius: 13px;
+			outline: none;
+			background: #090e20;
+			color: white;
+			font: inherit;
+			font-weight: 600;
+		}
+
+			.field:focus {
+				border-color: #32dfff;
+				box-shadow: 0 0 0 3px #32dfff19;
+			}
+
+			.field::placeholder {
+				color: #7986a6;
+			}
+
+		.btn {
+			width: 100%;
+			min-height: 54px;
+			border: 0;
+			border-radius: 13px;
+			font: inherit;
+			font-size: 14px;
+			font-weight: 900;
+			letter-spacing: 1.5px;
+			cursor: pointer;
+			transition: transform .15s, box-shadow .2s;
+		}
+
+			.btn:hover {
+				transform: translateY(-2px);
+			}
+
+			.btn:active {
+				transform: scale(.97);
+			}
+
+			.btn:disabled {
+				opacity: .45;
+				cursor: not-allowed;
+			}
+
+		.primary {
+			color: #06111b;
+			background: linear-gradient(110deg, #43efff, #9b83ff);
+			box-shadow: 0 8px 30px #23d5ff44;
+		}
+
+		.secondary {
+			margin-top: 12px;
+			color: #e8eaff;
+			background: #242c49;
+			border: 1px solid #6477aa66;
+		}
+
+		.divider {
+			display: flex;
+			align-items: center;
+			gap: 15px;
+			margin: 23px 0;
+			color: #8190af;
+			font-size: 11px;
+			font-weight: 800;
+			letter-spacing: 2px;
+		}
+
+			.divider::before,
+			.divider::after {
+				content: "";
+				flex: 1;
+				height: 1px;
+				background: #ffffff20;
+			}
+
+		.status {
+			min-height: 20px;
+			margin: 14px 0 0;
+			color: #ff9bb4;
+			font-size: 13px;
+		}
+
+		.hidden {
+			display: none !important;
+		}
+
+		/* LOBBY */
+
+		.lobby {
+			width: min(100%, 750px);
+			animation: appear .45s ease-out;
+		}
+
+		.lobby-header {
+			text-align: center;
+			margin-bottom: 25px;
+		}
+
+		.lobby-logo {
+			margin: 0;
+			font-size: 60px;
+			font-style: italic;
+			font-weight: 1000;
+			letter-spacing: -5px;
+			color: #7eeeff;
+			text-shadow: 0 0 30px #00d9ff77;
+		}
+
+		.lobby-subtitle {
+			color: #9caaca;
+			font-size: 11px;
+			font-weight: 800;
+			letter-spacing: 4px;
+		}
+
+		.lobby-panel {
+			padding: 30px;
+			border-radius: 26px;
+			border: 1px solid #ffffff25;
+			background: #10162de8;
+			box-shadow: 0 25px 90px #0008;
+			backdrop-filter: blur(25px);
+		}
+
+		.room-top {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 15px;
+			flex-wrap: wrap;
+			margin-bottom: 25px;
+		}
+
+		.room-label {
+			color: #8190af;
+			font-size: 11px;
+			letter-spacing: 3px;
+			font-weight: 800;
+		}
+
+		.room-code {
+			font-size: 42px;
+			font-weight: 1000;
+			letter-spacing: 8px;
+			color: #7eeeff;
+			text-shadow: 0 0 20px #00d9ff66;
+		}
+
+		.copy-btn {
+			padding: 12px 18px;
+			border: 1px solid #5e78aa88;
+			border-radius: 12px;
+			color: #e8eaff;
+			background: #242c49;
+			font-weight: 800;
+			cursor: pointer;
+		}
+
+		.players-heading {
+			display: flex;
+			justify-content: space-between;
+			margin: 0 0 15px;
+			font-size: 13px;
+			font-weight: 900;
+			letter-spacing: 2px;
+		}
+
+		.player-count {
+			color: #7eeeff;
+		}
+
+		.players {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 12px;
+			margin-bottom: 25px;
+		}
+
+		.player-card {
+			min-height: 70px;
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			padding: 14px;
+			border: 1px solid #ffffff1d;
+			border-radius: 15px;
+			background: #0b1022;
+		}
+
+		.player-avatar {
+			width: 37px;
+			height: 37px;
+			flex-shrink: 0;
+			border-radius: 50%;
+			background: var(--player-color);
+			box-shadow: 0 0 20px var(--player-color);
+		}
+
+		.player-name {
+			font-size: 14px;
+			font-weight: 900;
+			overflow-wrap: anywhere;
+		}
+
+		.host-tag {
+			margin-top: 4px;
+			color: #facc15;
+			font-size: 10px;
+			font-weight: 800;
+		}
+
+		.empty-slot {
+			justify-content: center;
+			color: #53617f;
+			border-style: dashed;
+			font-size: 12px;
+			letter-spacing: 1px;
+		}
+
+		.lobby-message {
+			text-align: center;
+			color: #9caaca;
+			font-size: 13px;
+			margin: 15px 0 0;
+		}
+
+		.leave-btn {
+			display: block;
+			margin: 22px auto 0;
+			border: 0;
+			background: transparent;
+			color: #8999bc;
+			font-weight: 800;
+			cursor: pointer;
+		}
+
+		@keyframes breathe {
+			from {
+				filter: brightness(.85);
+			}
+
+			to {
+				filter: brightness(1.25);
+			}
+		}
+
+		@keyframes float {
+			from {
+				transform: translateY(-30px);
+			}
+
+			to {
+				transform: translateY(40px);
+			}
+		}
+
+		@keyframes logoPulse {
+			from {
+				filter: drop-shadow(0 0 12px #00d9ff66);
+			}
+
+			to {
+				filter: drop-shadow(0 0 32px #a855f7aa);
+			}
+		}
+
+		@keyframes appear {
+			from {
+				opacity: 0;
+				transform: translateY(20px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		@media (max-width: 550px) {
+			.panel, .lobby-panel {
+				padding: 22px;
+			}
+
+			.players {
+				grid-template-columns: 1fr;
+			}
+
+			.room-code {
+				font-size: 35px;
+			}
+
+			.logo {
+				letter-spacing: -8px;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<div class="background"></div>
+	<div class="grid"></div>
+	<div class="orb one"></div>
+	<div class="orb two"></div>
+
+	<main class="shell">
+
+		<!-- STARTMENY -->
+		<section id="menuScreen" class="menu">
+			<div class="eyebrow">ENTER THE ARENA</div>
+			<h1 class="logo">VOLT</h1>
+			<div class="subtitle">Founded by AKHI min AKHI Perrenator</div>
+
+			<div class="panel">
+				<h2 class="panel-title">Ready to dominate?</h2>
+
+				<input id="nickname" class="field"
+					   maxlength="16" placeholder="YOUR NICKNAME"
+					   autocomplete="off">
+
+				<button id="createBtn" class="btn primary">
+					⚡ CREATE ROOM
+				</button>
+
+				<div class="divider">OR JOIN YOUR FRIENDS</div>
+
+				<input id="roomCodeInput" class="field"
+					   maxlength="4" placeholder="4-LETTER ROOM CODE"
+					   autocomplete="off">
+
+				<button id="joinBtn" class="btn secondary">
+					JOIN ROOM →
+				</button>
+
+				<p id="status" class="status"></p>
+			</div>
+		</section>
+
+		<!-- LOBBY -->
+		<section id="lobbyScreen" class="lobby hidden">
+			<header class="lobby-header">
+				<h1 class="lobby-logo">VOLT</h1>
+				<div class="lobby-subtitle">PRIVATE ARENA LOBBY</div>
+			</header>
+
+			<div class="lobby-panel">
+				<div class="room-top">
+					<div>
+						<div class="room-label">YOUR ROOM CODE</div>
+						<div id="lobbyCode" class="room-code">----</div>
+					</div>
+
+					<button id="copyBtn" class="copy-btn">
+						COPY CODE
+					</button>
+				</div>
+
+				<div class="players-heading">
+					<span>PLAYERS</span>
+					<span id="playerCount" class="player-count">0 / 8</span>
+				</div>
+
+				<div id="players" class="players"></div>
+
+				<button id="startBtn" class="btn primary" disabled>
+					START MATCH
+				</button>
+
+				<p id="lobbyMessage" class="lobby-message">
+					Waiting for players...
+				</p>
+
+				<button id="leaveBtn" class="leave-btn">
+					← LEAVE ROOM
+				</button>
+			</div>
+		</section>
+
+	</main>
+
+	<script src="/arena.js"></script>
+	<script>
+		const menuScreen = document.getElementById("menuScreen");
+		const lobbyScreen = document.getElementById("lobbyScreen");
+
+		const nickname = document.getElementById("nickname");
+		const roomCodeInput = document.getElementById("roomCodeInput");
+		const status = document.getElementById("status");
+
+		const createBtn = document.getElementById("createBtn");
+		const joinBtn = document.getElementById("joinBtn");
+		const copyBtn = document.getElementById("copyBtn");
+		const startBtn = document.getElementById("startBtn");
+		const leaveBtn = document.getElementById("leaveBtn");
+
+		const lobbyCode = document.getElementById("lobbyCode");
+		const playerCount = document.getElementById("playerCount");
+		const playersElement = document.getElementById("players");
+		const lobbyMessage = document.getElementById("lobbyMessage");
+
+		let socket = null;
+		let currentRoom = "";
+		let myId = "";
+		let currentPlayers = [];
+		window.voltArena.initialize(
+			() => socket,
+			() => myId
+		);
+
+		function showScreen(screen) {
+			menuScreen.classList.toggle("hidden", screen !== "menu");
+			lobbyScreen.classList.toggle("hidden", screen !== "lobby");
+		}
+
+		function getNickname() {
+			const name = nickname.value.trim();
+
+			if (!name) {
+				status.textContent = "Enter your nickname first.";
+				nickname.focus();
+				return null;
+			}
+
+			return name;
+		}
+
+		function connect(code, name) {
+			if (socket) socket.close();
+
+			currentRoom = code;
+			myId = "";
+			currentPlayers = [];
+
+			const protocol = location.protocol === "https:" ? "wss:" : "ws:";
+			const ws = new WebSocket(
+				`${protocol}//${location.host}/api/room/${code}`
+			);
+
+			socket = ws;
+
+			ws.onopen = () => {
+				ws.send(JSON.stringify({ type: "join", name }));
+			};
+
+			ws.onmessage = event => {
+				if (socket !== ws) return;
+
+				const message = JSON.parse(event.data);
+				window.voltArena.handle(message);
+
+				if (message.type === "joined") {
+					myId = message.id;
+					lobbyCode.textContent = currentRoom;
+					showScreen("lobby");
+				}
+
+				if (message.type === "state") {
+					currentPlayers = message.players || [];
+
+					if (message.phase === "lobby") {
+						renderPlayers();
+					}
+
+					if (message.phase === "countdown") {
+						lobbyMessage.textContent =
+							`Match starts in ${message.countdown}...`;
+					}
+
+					if (message.phase === "playing") {
+						lobbyMessage.textContent =
+							"Match started! Arena view coming next.";
+					}
+				}
+			};
+
+			ws.onerror = () => {
+				if (socket !== ws) return;
+				status.textContent = "Could not connect to room.";
+			};
+
+			ws.onclose = () => {
+				if (socket !== ws) return;
+
+				socket = null;
+				showScreen("menu");
+				status.textContent = "Connection closed.";
+			};
+		}
+
+		function renderPlayers() {
+			playerCount.textContent = `${currentPlayers.length} / 8`;
+			playersElement.replaceChildren();
+
+			const me = currentPlayers.find(p => p.id === myId);
+			const isHost = me?.isHost === true;
+
+			for (const player of currentPlayers) {
+				const card = document.createElement("div");
+				card.className = "player-card";
+
+				const avatar = document.createElement("div");
+				avatar.className = "player-avatar";
+				avatar.style.setProperty("--player-color", player.color);
+
+				const details = document.createElement("div");
+
+				const name = document.createElement("div");
+				name.className = "player-name";
+				name.textContent = player.name + (player.id === myId ? " (YOU)" : "");
+
+				details.appendChild(name);
+
+				if (player.isHost) {
+					const tag = document.createElement("div");
+					tag.className = "host-tag";
+					tag.textContent = "★ HOST";
+					details.appendChild(tag);
+				}
+
+				card.append(avatar, details);
+				playersElement.appendChild(card);
+			}
+
+			for (let i = currentPlayers.length; i < 8; i++) {
+				const empty = document.createElement("div");
+				empty.className = "player-card empty-slot";
+				empty.textContent = "+ WAITING FOR PLAYER";
+				playersElement.appendChild(empty);
+			}
+
+			startBtn.disabled = !isHost || currentPlayers.length < 2;
+
+			if (isHost && currentPlayers.length < 2) {
+				lobbyMessage.textContent = "Waiting for at least one friend...";
+			} else if (!isHost) {
+				lobbyMessage.textContent = "Waiting for host to start...";
+			} else {
+				lobbyMessage.textContent = "Ready! Start when everyone has joined.";
+			}
+		}
+
+		createBtn.addEventListener("click", async () => {
+			const name = getNickname();
+			if (!name) return;
+
+			status.textContent = "Creating your arena...";
+			createBtn.disabled = true;
+
+			try {
+				const response = await fetch("/api/create", {
+					method: "POST"
+				});
+
+				if (!response.ok) throw new Error("Creation failed");
+
+				const data = await response.json();
+				connect(data.code, name);
+			} catch {
+				status.textContent = "Could not create room.";
+			} finally {
+				createBtn.disabled = false;
+			}
+		});
+
+		joinBtn.addEventListener("click", () => {
+			const name = getNickname();
+			if (!name) return;
+
+			const code = roomCodeInput.value.trim().toUpperCase();
+
+			if (!/^[A-HJ-NP-Z2-9]{4}$/.test(code)) {
+				status.textContent = "Enter a valid 4-character room code.";
+				return;
+			}
+
+			connect(code, name);
+		});
+
+		copyBtn.addEventListener("click", async () => {
+			try {
+				await navigator.clipboard.writeText(currentRoom);
+				copyBtn.textContent = "COPIED!";
+				setTimeout(() => copyBtn.textContent = "COPY CODE", 1500);
+			} catch {
+				copyBtn.textContent = "COPY FAILED";
+			}
+		});
+
+		startBtn.addEventListener("click", () => {
+			if (socket?.readyState === WebSocket.OPEN) {
+				socket.send(JSON.stringify({ type: "start" }));
+			}
+		});
+
+		leaveBtn.addEventListener("click", () => {
+			const oldSocket = socket;
+			socket = null;
+			oldSocket?.close();
+
+			currentRoom = "";
+			myId = "";
+			currentPlayers = [];
+
+			status.textContent = "";
+			showScreen("menu");
+		});
+	</script>
+</body>
+</html>
